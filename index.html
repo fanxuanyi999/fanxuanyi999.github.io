@@ -1,32 +1,338 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f5f4eb" />
-    <title>人生原型实验室</title>
-    <link rel="icon" href="data:," />
-    <style>
-      :root { color-scheme: light; background: #f5f4eb; }
-      * { box-sizing: border-box; }
-      body { margin: 0; }
-      main {
-        min-height: 100vh;
-        min-height: 100dvh;
-        display: grid;
-        place-items: center;
-        padding: 24px;
-      }
-      img {
-        display: block;
-        width: min(640px, 100%);
-        height: auto;
-      }
-    </style>
-  </head>
-  <body>
-    <main>
-      <img src="./assets/archetype-lab-logo.png" alt="人生原型实验室" width="2172" height="724" fetchpriority="high" />
-    </main>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8f4">
+<meta name="description" content="浏览 1108 的公开项目：设计与产品、生活与探索、小游戏与实用工具。">
+<title>项目目录 · 1108</title>
+<style>
+:root {
+  color-scheme: light;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", sans-serif;
+  background: #f7f8f4;
+  color: #171c18;
+  --page: #f7f8f4;
+  --paper: #fff;
+  --line: #dce3d9;
+  --ink: #171c18;
+  --muted: #565e57;
+  --green: #225b3c;
+  --tint: #e7f0e5;
+  --width: 1136px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+a { color: inherit; text-underline-offset: 3px; }
+button, input { font: inherit; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+.wrap { width: min(var(--width), calc(100% - 64px)); margin-inline: auto; }
+.skip { position: absolute; inset: 10px auto auto 16px; transform: translateY(-150%); z-index: 3; padding: 8px 12px; background: var(--paper); }
+.skip:focus { transform: none; }
+.top { border-bottom: 1px solid var(--line); }
+.top nav { min-height: 64px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.wordmark { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); font-size: 1.18rem; font-weight: 750; letter-spacing: -.045em; text-decoration: none; }
+.wordmark::before { content: ""; width: 13px; height: 13px; border-radius: 4px; background: var(--green); }
+.profile { font-size: .875rem; color: var(--green); }
+.intro { padding-block: 65px 36px; border-bottom: 1px solid var(--line); }
+.intro h1 { margin: 0 0 12px; font-size: clamp(2.6rem, 7vw, 4.7rem); font-weight: 720; line-height: 1.04; letter-spacing: -.055em; }
+.intro p { margin: 0; color: var(--muted); line-height: 1.75; }
+.layout { display: grid; grid-template-columns: 166px minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: start; padding-block: 26px 55px; }
+.layout:has(.filters[hidden]) { display: block; }
+.filters { position: sticky; top: 22px; }
+.filter-buttons { display: grid; gap: 4px; }
+.filter-buttons button { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 42px; padding: 7px 10px; text-align: left; background: transparent; border: 0; border-radius: 7px; color: var(--muted); cursor: pointer; font-size: .875rem; }
+.filter-buttons button:is(:hover,[aria-pressed="true"]) { color: var(--green); background: var(--tint); }
+.filter-buttons button[aria-pressed="true"] { font-weight: 700; }
+.filter-buttons span { font-variant-numeric: tabular-nums; }
+.search-row { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+.search-row input { flex: 1; min-width: 0; min-height: 46px; padding: 10px 15px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); }
+.search-row p { margin: 0; color: var(--muted); font-size: .875rem; white-space: nowrap; }
+.project-group + .project-group { margin-top: 36px; }
+.group-heading { border-top: 1px solid var(--line); padding-top: 17px; margin-bottom: 13px; }
+.group-heading h2 { margin: 0 0 4px; line-height: 1.25; font-size: 1.34rem; font-weight: 720; }
+.group-heading p { margin: 0; font-size: .875rem; color: var(--muted); line-height: 1.55; }
+.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.project-card { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; min-height: 148px; padding: 17px 18px 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); overflow-wrap: anywhere; transition: border-color 150ms ease; }
+.project-card:hover { border-color: #81a084; }
+.project-card h3 { margin: 0 0 6px; font-size: 1.06rem; line-height: 1.4; }
+.project-card h3 a { text-decoration: none; }
+.project-card h3 a:hover { text-decoration: underline; }
+.project-card p { margin: 0 0 12px; font-size: .93rem; line-height: 1.62; color: var(--muted); }
+.card-links { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: auto; }
+.card-links a { display: inline-flex; align-items: center; min-height: 32px; font-size: .875rem; color: var(--muted); }
+.card-links .project-action { color: var(--green); font-weight: 650; }
+#empty { color: var(--muted); line-height: 1.75; }
+.footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
+.footer p { margin-block: 0; padding-block: 23px 29px; }
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 36px); }
+  .intro { padding-block: 42px 24px; }
+  .layout { display: block; padding-block: 18px 39px; }
+  .filters { position: static; margin-bottom: 14px; }
+  .filter-buttons { display: flex; flex-wrap: wrap; gap: 5px; }
+  .filter-buttons button { border: 1px solid var(--line); min-height: 38px; }
+  .search-row { margin-bottom: 19px; }
+}
+@media (max-width: 515px) {
+  .project-grid { grid-template-columns: minmax(0, 1fr); }
+  .project-card { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .project-card { transition: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#projects">跳到项目</a>
+<header class="top">
+  <nav class="wrap" aria-label="主导航">
+    <a class="wordmark" href="/" aria-label="1108 项目目录">1108</a>
+    <a class="profile" href="https://github.com/fanxuanyi999">GitHub 主页</a>
+  </nav>
+</header>
+<main class="wrap">
+  <header class="intro">
+    <h1>项目目录</h1>
+    <p>这里汇集我公开发布的设计项目、个人实验、小游戏和工具。</p>
+  </header>
+  <div class="layout">
+    <nav class="filters" aria-label="按项目类别筛选" hidden><div class="filter-buttons"></div></nav>
+    <div>
+      <div class="search-row" hidden>
+        <input type="search" id="project-search" placeholder="搜项目名称或关键词" aria-label="搜项目名称或关键词">
+        <p id="project-count" aria-live="polite"></p>
+      </div>
+      <div id="projects">
+<section class="project-group" data-section="design" aria-labelledby="group-design">
+  <header class="group-heading"><h2 id="group-design">设计与产品</h2><p>行业周报、交互演示与设计工作流。</p></header>
+  <div class="project-grid">
+    <article class="project-card">
+      <h3><a href="https://1108.work/ui-weekly/">UIUX行业周报</a></h3>
+      <p>每周整理国内外设计与产品实践，附原文和可执行建议。</p>
+      <div class="card-links"><a class="project-action" href="https://1108.work/ui-weekly/">打开网站</a><a href="https://github.com/fanxuanyi999/ui-weekly">源码</a></div>
+    </article>
+    <article class="project-card">
+      <h3><a href="https://github.com/fanxuanyi999/kb-figma-to-html">Figma 转 HTML 工作流</a></h3>
+      <p>移动端设计稿转 HTML 的团队技能、交付规则与验收流程。</p>
+      <div class="card-links"><a class="project-action" href="https://github.com/fanxuanyi999/kb-figma-to-html">查看仓库</a></div>
+    </article>
+    <article class="project-card">
+      <h3><a href="https://1108.work/kuaibao-design-demos/">快爆设计演示</a></h3>
+      <p>好游快爆移动端设计稿与交互演示。</p>
+      <div class="card-links"><a class="project-action" href="https://1108.work/kuaibao-design-demos/">打开网站</a><a href="https://github.com/fanxuanyi999/kuaibao-design-demos">源码</a></div>
+    </article>
+  </div>
+</section>
+<section class="project-group" data-section="life" aria-labelledby="group-life">
+  <header class="group-heading"><h2 id="group-life">生活与探索</h2><p>个人探索与出游计划。</p></header>
+  <div class="project-grid">
+    <article class="project-card">
+      <h3><a href="https://1108.work/yuanxinglab/">人生原型实验室</a></h3>
+      <p>通过问答探索自己的原型和倾向。</p>
+      <div class="card-links"><a class="project-action" href="https://1108.work/yuanxinglab/">打开网站</a><a href="https://github.com/fanxuanyi999/yuanxinglab">源码</a></div>
+    </article>
+    <article class="project-card">
+      <h3><a href="https://1108.work/changlong/">长隆旅游行程</a></h3>
+      <p>长隆行程安排与出游资料。</p>
+      <div class="card-links"><a class="project-action" href="https://1108.work/changlong/">打开网站</a><a href="https://github.com/fanxuanyi999/changlong">源码</a></div>
+    </article>
+  </div>
+</section>
+<section class="project-group" data-section="games" aria-labelledby="group-games">
+  <header class="group-heading"><h2 id="group-games">小游戏</h2><p>可以直接在网页上打开的游戏。</p></header>
+  <div class="project-grid">
+    <article class="project-card">
+      <h3><a href="https://1108.work/kitchen/">厨房小游戏</a></h3>
+      <p>围绕厨房场景的网页小游戏。</p>
+      <div class="card-links"><a class="project-action" href="https://1108.work/kitchen/">打开网站</a><a href="https://github.com/fanxuanyi999/kitchen">源码</a></div>
+    </article>
+    <article class="project-card">
+      <h3><a href="https://1108.work/frog/">骑自行车的青蛙</a></h3>
+      <p>骑自行车主题的网页小游戏。</p>
+      <div class="card-links"><a class="project-action" href="https://1108.work/frog/">打开网站</a><a href="https://github.com/fanxuanyi999/frog">源码</a></div>
+    </article>
+  </div>
+</section>
+<section class="project-group" data-section="tools" aria-labelledby="group-tools">
+  <header class="group-heading"><h2 id="group-tools">实用工具</h2><p>解决具体问题的小工具。</p></header>
+  <div class="project-grid">
+    <article class="project-card">
+      <h3><a href="https://1108.work/smart-dca/">智能定投辅助</a></h3>
+      <p>513870 纳指 ETF 定投决策辅助工具。</p>
+      <div class="card-links"><a class="project-action" href="https://1108.work/smart-dca/">打开网站</a><a href="https://github.com/fanxuanyi999/smart-dca">源码</a></div>
+    </article>
+  </div>
+</section>
+
+<section class="project-group" data-section="archive" aria-labelledby="group-archive">
+  <header class="group-heading"><h2 id="group-archive">历史版本</h2><p>旧版站点、归档项目及参考仓库。</p></header>
+  <div class="project-grid">
+    <article class="project-card">
+      <h3><a href="https://1108.work/uiux-weekly/">UI/UX 周报旧站</a></h3>
+      <p>早期版本的周报归档。最新一期和后续更新见 UIUX行业周报。</p>
+      <div class="card-links"><a class="project-action" href="https://1108.work/uiux-weekly/">打开网站</a><a href="https://github.com/fanxuanyi999/uiux-weekly">源码</a></div>
+    </article>
+  </div>
+</section>
+      </div>
+      <p id="empty" hidden>没有找到匹配的项目，试试其他关键词或类别。</p>
+    </div>
+  </div>
+</main>
+<footer class="footer"><p class="wrap">1108 · 公开项目目录</p></footer>
+<script type="module">
+const owner = 'fanxuanyi999';
+const host = 'https://1108.work';
+const seed = [{"id":1473946091,"name":"ui-weekly","description":"UIUX design and product industry weekly","homepage":null,"has_pages":true,"archived":false,"fork":false,"topics":[],"language":"CSS","pushed_at":"2026-11-27T03:50:57Z"},{"id":1468181333,"name":"uiux-weekly","description":"UI/UX design research weekly archive","homepage":null,"has_pages":true,"archived":false,"fork":false,"topics":[],"language":"Astro","pushed_at":"2026-11-27T02:22:02Z"},{"id":1465075234,"name":"kb-figma-to-html","description":"Figma 移动端设计稿转 HTML 的团队技能规则与验收流程","homepage":null,"has_pages":false,"archived":false,"fork":false,"topics":[],"language":null,"pushed_at":"2026-11-20T06:42:57Z"},{"id":1447992772,"name":"kuaibao-design-demos","description":"好游快爆移动端设计稿与交互演示","homepage":null,"has_pages":true,"archived":false,"fork":false,"topics":[],"language":"HTML","pushed_at":"2026-11-20T06:29:22Z"},{"id":1411650380,"name":"yuanxinglab","description":"人生原型测试","homepage":null,"has_pages":true,"archived":false,"fork":false,"topics":[],"language":"HTML","pushed_at":"2026-10-13T10:58:59Z"},{"id":1378244331,"name":"changlong","description":"长隆旅游行程","homepage":null,"has_pages":true,"archived":false,"fork":false,"topics":[],"language":"HTML","pushed_at":"2026-09-23T01:40:00Z"},{"id":1365751424,"name":"kitchen","description":"厨房小游戏","homepage":null,"has_pages":true,"archived":false,"fork":false,"topics":[],"language":"JavaScript","pushed_at":"2026-09-21T04:08:58Z"},{"id":1359726206,"name":"frog","description":"骑自行车的青蛙","homepage":null,"has_pages":true,"archived":false,"fork":false,"topics":[],"language":"JavaScript","pushed_at":"2026-09-11T10:14:42Z"},{"id":1230790414,"name":"smart-dca","description":"513870纳指智能定投决策辅助","homepage":null,"has_pages":true,"archived":false,"fork":false,"topics":[],"language":"HTML","pushed_at":"2026-05-11T07:06:02Z"}];
+const curated = {"ui-weekly":["design","UIUX行业周报","每周整理国内外设计与产品实践，附原文和可执行建议。"],"uiux-weekly":["archive","UI/UX 周报旧站","早期版本的周报归档。最新一期和后续更新见 UIUX行业周报。"],"kb-figma-to-html":["design","Figma 转 HTML 工作流","移动端设计稿转 HTML 的团队技能、交付规则与验收流程。"],"kuaibao-design-demos":["design","快爆设计演示","好游快爆移动端设计稿与交互演示。"],"yuanxinglab":["life","人生原型实验室","通过问答探索自己的原型和倾向。"],"changlong":["life","长隆旅游行程","长隆行程安排与出游资料。"],"kitchen":["games","厨房小游戏","围绕厨房场景的网页小游戏。"],"frog":["games","骑自行车的青蛙","骑自行车主题的网页小游戏。"],"smart-dca":["tools","智能定投辅助","513870 纳指 ETF 定投决策辅助工具。"]};
+const groups = [["design","设计与产品","行业周报、交互演示与设计工作流。"],["life","生活与探索","个人探索与出游计划。"],["games","小游戏","可以直接在网页上打开的游戏。"],["tools","实用工具","解决具体问题的小工具。"],["other","其他项目","尚未归入专题的公开仓库。"],["archive","历史版本","旧版站点、归档项目及参考仓库。"]];
+const topicAliases = new Map([
+  ['design', 'design'], ['figma', 'design'], ['ux', 'design'], ['design-system', 'design'], ['ui', 'design'],
+  ['life', 'life'], ['travel', 'life'], ['quiz', 'life'], ['self-exploration', 'life'],
+  ['game', 'games'], ['games', 'games'], ['gamedev', 'games'],
+  ['tool', 'tools'], ['tools', 'tools'], ['finance', 'tools'], ['productivity', 'tools'],
+]);
+const rules = [
+  ['games', /小游戏|游戏|\bgame\b|\bgames\b/i],
+  ['design', /设计|周报|交互|\bfigma\b|\bdesign\b|\bux\b|\bui\b/i],
+  ['life', /旅行|旅游|行程|测验|问答|原型测试|\btravel\b|\bquiz\b/i],
+  ['tools', /工具|计算|定投|\btool\b|\bcalculator\b|\btracker\b/i],
+];
+const projects = document.querySelector('#projects');
+const search = document.querySelector('#project-search');
+const results = document.querySelector('#project-count');
+const filters = document.querySelector('.filters');
+const filterButtons = document.querySelector('.filter-buttons');
+const empty = document.querySelector('#empty');
+let selected = 'all';
+let catalog = [];
+
+function describe(repo) {
+  const name = repo.name;
+  const [knownGroup, title = name, description = repo.description || 'GitHub 公开仓库。'] = Object.hasOwn(curated, name) ? curated[name] : [];
+  const searchable = [name, repo.description, ...repo.topics].filter(Boolean).join(' ');
+  const byTopic = repo.topics.map(topic => topicAliases.get(topic.toLowerCase())).find(Boolean);
+  const group = repo.archived || repo.fork ? 'archive' : knownGroup || byTopic || rules.find(([, rule]) => rule.test(searchable))?.[0] || 'other';
+  const repository = 'https://github.com/' + owner + '/' + encodeURIComponent(name);
+  let site;
+  try {
+    const url = new URL(repo.homepage);
+    if ((url.protocol === 'https:' || url.protocol === 'http:') && !url.username && !url.password) {
+      if (url.hostname === '1108.work') url.protocol = 'https:';
+      site = url.href;
+    }
+  } catch {}
+  if (!site && repo.has_pages) site = host + '/' + encodeURIComponent(name) + '/';
+  return { group, title, description, repository, site, searchable: [searchable, title, description].join(' ').toLowerCase() };
+}
+
+function make(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text) element.textContent = text;
+  return element;
+}
+
+function link(text, href, className) {
+  const element = make('a', className, text);
+  element.href = href;
+  return element;
+}
+
+function makeCard(item) {
+  const article = make('article', 'project-card');
+  const title = make('h3');
+  title.append(link(item.title, item.site || item.repository));
+  const actions = make('div', 'card-links');
+  if (item.site) actions.append(link('打开网站', item.site, 'project-action'), link('源码', item.repository));
+  else actions.append(link('查看仓库', item.repository, 'project-action'));
+  article.append(title, make('p', '', item.description), actions);
+  return article;
+}
+
+function drawResults() {
+  const words = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const matching = catalog.filter(item => (selected === 'all' || selected === item.group) && words.every(word => item.searchable.includes(word)));
+  const fragment = document.createDocumentFragment();
+  for (const [key, title, description] of groups) {
+    const items = matching.filter(item => item.group === key);
+    if (!items.length) continue;
+    const section = make('section', 'project-group');
+    section.dataset.section = key;
+    section.setAttribute('aria-labelledby', 'group-' + key);
+    const heading = make('header', 'group-heading');
+    const label = make('h2', '', title);
+    label.id = 'group-' + key;
+    heading.append(label, make('p', '', description));
+    const list = make('div', 'project-grid');
+    list.append(...items.map(makeCard));
+    section.append(heading, list);
+    fragment.append(section);
+  }
+  projects.replaceChildren(fragment);
+  results.textContent = '共 ' + matching.length + ' 个项目';
+  empty.hidden = matching.length > 0;
+}
+
+function showCatalog(repositories) {
+  catalog = repositories.filter(repo => repo.name !== owner + '.github.io').map(describe);
+  if (selected !== 'all' && !catalog.some(item => item.group === selected)) selected = 'all';
+  filterButtons.replaceChildren();
+  for (const [key, label] of [['all', '全部项目'], ...groups]) {
+    const total = key === 'all' ? catalog.length : catalog.filter(item => item.group === key).length;
+    if (!total && key !== 'all') continue;
+    const button = make('button', '', label);
+    button.type = 'button';
+    button.setAttribute('aria-pressed', String(selected === key));
+    button.append(make('span', '', String(total)));
+    button.addEventListener('click', () => {
+      selected = key;
+      for (const peer of filterButtons.children) peer.setAttribute('aria-pressed', String(peer === button));
+      drawResults();
+    });
+    filterButtons.append(button);
+  }
+  drawResults();
+}
+
+const storageKey = '1108-public-projects-v1';
+const normalize = rows => rows.filter(repo => repo && typeof repo.name === 'string' && repo.private !== true)
+  .map(repo => ({
+    name: repo.name, description: repo.description, homepage: repo.homepage,
+    topics: Array.isArray(repo.topics) ? repo.topics.filter(topic => typeof topic === 'string') : [],
+    archived: Boolean(repo.archived), fork: Boolean(repo.fork), has_pages: Boolean(repo.has_pages),
+  }));
+showCatalog(normalize(seed));
+filters.hidden = false;
+search.parentElement.hidden = false;
+search.addEventListener('input', drawResults);
+
+async function refresh() {
+  try {
+    const cached = JSON.parse(localStorage.getItem(storageKey) || 'null');
+    if (cached && Array.isArray(cached.repositories) && cached.repositories.length) {
+      showCatalog(normalize(cached.repositories));
+      if (Date.now() - cached.savedAt < 15 * 60 * 1000) return;
+    }
+  } catch {}
+  try {
+    const repositories = [];
+    let page = 1;
+    for (;;) {
+      const response = await fetch('https://api.github.com/users/' + owner + '/repos?type=owner&per_page=100&sort=updated&page=' + page, { signal: AbortSignal.timeout(6000) });
+      if (!response.ok) return;
+      const batch = await response.json();
+      if (!Array.isArray(batch)) return;
+      repositories.push(...normalize(batch));
+      if (batch.length < 100 || !response.headers.get('Link')?.includes('rel="next"')) break;
+      page++;
+    }
+    if (!repositories.length) return;
+    showCatalog(repositories);
+    try { localStorage.setItem(storageKey, JSON.stringify({ savedAt: Date.now(), repositories })); } catch {}
+  } catch {}
+}
+void refresh();
+</script>
+</body>
 </html>
